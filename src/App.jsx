@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useState} from 'react'
 import {CalendarClock,ChevronLeft,ChevronRight,Globe2,LoaderCircle,LogOut,MessageCircle,MessagesSquare,Phone,RefreshCw,Search,Users} from 'lucide-react'
 import {supabase} from './lib/supabase'
+import logo from './assets/logo.jpeg'
 
 const fmt=v=>v?new Intl.DateTimeFormat('en-LK',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v)):'—'
 const statusClass={pending:'bg-amber-50 text-amber-700',confirmed:'bg-blue-50 text-blue-700',completed:'bg-emerald-50 text-emerald-700',cancelled:'bg-rose-50 text-rose-700'}
@@ -391,9 +392,16 @@ export default function App(){
   return (
     <div className="min-h-screen bg-slate-100">
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-slate-950 text-white lg:block">
-        <div className="border-b border-white/10 p-6">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-indigo-300">Teen Academy</p>
-          <h1 className="mt-2 text-xl font-bold">Admin dashboard</h1>
+        <div className="border-b border-white/10 p-6 text-center">
+          <img
+            src={logo}
+            alt="Teen Academy"
+            className="mx-auto h-16 w-auto object-contain"
+          />
+
+          <h1 className="mt-4 text-xl font-bold">
+            Admin dashboard
+          </h1>
         </div>
         <nav className="space-y-2 p-4">
           <button onClick={()=>setView('conversations')} className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 ${view==='conversations'?'bg-indigo-600':'hover:bg-white/10'}`}>
